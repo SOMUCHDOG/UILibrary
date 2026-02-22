@@ -1,0 +1,62 @@
+{
+  "name": "@uilibrary/web-components",
+  "version": "0.1.0",
+  "description": "Framework-agnostic web component library",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc && vite build",
+    "clean": "rm -rf dist coverage storybook-static",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test": "vitest run tests/ui-*.test.ts",
+    "test:coverage": "vitest run tests/ui-*.test.ts --coverage",
+    "test:a11y": "vitest run tests/a11y.test.ts",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "keywords": [
+    "web-components",
+    "lit",
+    "design-system",
+    "storybook"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@storybook/addon-a11y": "^8.6.0",
+    "@storybook/addon-essentials": "^8.6.0",
+    "@storybook/web-components-vite": "^8.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.23.0",
+    "@typescript-eslint/parser": "^8.23.0",
+    "@vitest/coverage-v8": "^3.0.6",
+    "axe-core": "^4.10.3",
+    "eslint": "^9.20.1",
+    "eslint-plugin-lit": "^1.14.0",
+    "eslint-plugin-wc": "^2.0.3",
+    "globals": "^15.15.0",
+    "jsdom": "^26.0.0",
+    "lit": "^3.2.1",
+    "prettier": "^3.5.1",
+    "storybook": "^8.6.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.6"
+  }
+}
